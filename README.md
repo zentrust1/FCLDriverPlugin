@@ -17,9 +17,9 @@ FCL identifies driver plugins through manifest metadata:
 | `driver_lib` | 驱动库文件名，须存在于 APK 的 jniLibs 中 / driver library file name, must exist in the APK's jniLibs | `libvulkan_freedreno.so`、`libvulkan_panfrost.so` | `libvulkan_freedreno.so` |
 | `driver_gpu` | 驱动适配的 GPU 家族 / the GPU family the driver targets：`adreno` / `mali` / `any` | panvk 填 `mali` | `adreno` |
 
-以上值均经 `app/build.gradle.kts` 的 `manifestPlaceholders` 配置，模板已内置 Turnip 示例值，开箱即可构建。
+以上值均经 `app/build.gradle.kts` 的 `manifestPlaceholders` 配置，模板当前内置 PanVK 27.0.0（Mesa 27.0.0，kbase 移植）示例值，开箱即可构建。
 
-All values are configured via `manifestPlaceholders` in `app/build.gradle.kts`. The template ships with Turnip values and builds out of the box.
+All values are configured via `manifestPlaceholders` in `app/build.gradle.kts`. The template currently ships with PanVK 27.0.0 values (Mesa 27.0.0, kbase port) and builds out of the box.
 
 ## 制作驱动插件 / Building a driver plugin
 
