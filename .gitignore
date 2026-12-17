@@ -1,14 +1,14 @@
-# Gradle files
+# File Gradle
 .gradle/
 build/
 
-# Local configuration file (sdk path, etc)
+# File konfigurasi lokal (lokasi SDK, dll.)
 local.properties
 
-# Log/OS Files
+# File log/OS
 *.log
 
-# Android Studio generated files and folders
+# File dan folder hasil generate Android Studio
 captures/
 .externalNativeBuild/
 .cxx/
@@ -22,12 +22,12 @@ misc.xml
 deploymentTargetDropDown.xml
 render.experimental.xml
 
-# Keystore files
+# File keystore
 *.jks
 *.keystore
 
-# Google Services (e.g. APIs or Firebase)
+# Layanan Google (API atau Firebase)
 google-services.json
 
-# Android Profiling
+# Profiling Android
 *.hprof
