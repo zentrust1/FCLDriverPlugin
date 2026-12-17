@@ -15,9 +15,24 @@ android {
         versionName = "1.0"
     }
 
+    // Keystore release diambil dari variabel lingkungan agar bisa dipakai di CI.
+    // Jika tidak diisi, build release memakai keystore debug supaya APK tetap bisa dipasang.
+    val releaseKeystore = System.getenv("KEYSTORE_FILE")
+    signingConfigs {
+        if (!releaseKeystore.isNullOrBlank()) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
         configureEach {
             // nama aplikasi

@@ -44,6 +44,14 @@ Semua nilai di atas dikonfigurasi lewat `manifestPlaceholders` di `app/build.gra
 
    Pasang APK yang dihasilkan, lalu pilih driver tersebut di FCL pada *Pengaturan Versi → Driver*.
 
+## Build otomatis lewat GitHub Actions
+
+Workflow di `.github/workflows/build.yml` otomatis menjalankan `./gradlew assembleRelease` setiap kali ada push ke `main`, pull request, atau dijalankan manual, lalu mengunggah APK-nya sebagai artifact.
+
+- **Build biasa**: buka tab *Actions* → *Build APK* → pilih run terbaru → unduh artifact `FCLDriverPlugin-apk`.
+- **Release**: buat dan push tag berawalan `v` (mis. `git tag v1.0.0 && git push origin v1.0.0`). Workflow akan membuat GitHub Release dan melampirkan APK di dalamnya.
+- **Signing**: jika secret `KEYSTORE_BASE64` (keystore `.jks` yang di-encode base64), `KEYSTORE_PASSWORD`, `KEY_ALIAS`, dan `KEY_PASSWORD` diatur di *Settings → Secrets and variables → Actions*, APK ditandatangani dengan keystore tersebut. Jika tidak diatur, APK ditandatangani dengan keystore debug sehingga tetap bisa dipasang di perangkat.
+
 ## Cara FCL memuat driver
 
 - FCL mengoper direktori library native hasil ekstraksi plugin sebagai `DRIVER_PATH` ke proses game; linker hook mencegat `android_dlopen_ext` milik loader libvulkan dan memuat library driver sesuai `driver_lib` dari direktori tersebut.

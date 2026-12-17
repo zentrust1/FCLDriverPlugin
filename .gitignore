@@ -31,3 +31,7 @@ google-services.json
 
 # Profiling Android
 *.hprof
+
+# Hasil build lokal
+app/release/
+output-metadata.json
